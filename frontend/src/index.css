@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+
+/* small custom animations */
+@keyframes float {
+  0% { transform: translateY(0) }
+  50% { transform: translateY(-4px) }
+  100% { transform: translateY(0) }
+}
+
+button:active { transform: scale(.98) }
+
+/* apply gentle floating to add button on focus */
+input:focus + button { animation: float 1s ease-in-out; }
+
+/* Smooth theme transition */
+html { transition: color 150ms ease, background-color 150ms ease }
+
+/* Provide some CSS variables to make light/dark feel cohesive */
+:root {
+  --card-bg: #ffffff;
+  --muted: #6b7280; /* slate-500-ish */
+}
+
+.dark {
+  --card-bg: #0f172a; /* slate-900 */
+  --muted: #9ca3af; /* slate-400-ish */
+}
+
+/* Use the variables where helpful for non-Tailwind fallback consistency */
+.card-bg { background-color: var(--card-bg); }
+.muted { color: var(--muted); }
+
+/* Theme toggle curved gradient border */
+.theme-toggle {
+  display: inline-block;
+  padding: 2px; /* thickness of curved border */
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #60a5fa, #7c3aed, #fb7185);
+}
+
+.theme-toggle-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  background: var(--card-bg);
+  color: inherit;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  transform-origin: center;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+
+.theme-toggle:hover .theme-toggle-inner {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.2);
+}
+
+/* Dark mode adjustments for the inner button */
+.dark .theme-toggle-inner {
+  background: #0f172a; /* slate-900 */
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Subtle animated gradient shift */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.theme-toggle {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
